@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>API Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        button { padding: 10px 20px; margin: 5px; }
+        pre { background: #f4f4f4; padding: 10px; border: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+    <h1>API 测试页面</h1>
+    
+    <button onclick="testScenarios()">测试 /api/dr/scenarios</button>
+    <button onclick="testDrills()">测试 /api/dr/drills</button>
+    <button onclick="testScores()">测试 /api/dr/scores?drillId=1</button>
+    <button onclick="testUserLogin()">测试登录 (admin/admin)</button>
+    
+    <h3>结果:</h3>
+    <pre id="result"></pre>
+    
+    <script>
+        async function fetchAPI(url) {
+            try {
+                const res = await fetch('http://localhost:8080' + url);
+                const data = await res.json();
+                return { ok: res.ok, status: res.status, data };
+            } catch (e) {
+                return { error: e.message };
+            }
+        }
+        
+        async function testScenarios() {
+            const result = await fetchAPI('/api/dr/scenarios');
+            document.getElementById('result').textContent = JSON.stringify(result, null, 2);
+        }
+        
+        async function testDrills() {
+            const result = await fetchAPI('/api/dr/drills');
+            document.getElementById('result').textContent = JSON.stringify(result, null, 2);
+        }
+        
+        async function testScores() {
+            const result = await fetchAPI('/api/dr/scores?drillId=1');
+            document.getElementById('result').textContent = JSON.stringify(result, null, 2);
+        }
+        
+        async function testUserLogin() {
+            try {
+                const res = await fetch('http://localhost:8080/api/user/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: 'admin', password: 'admin' })
+                });
+                const data = await res.json();
+                document.getElementById('result').textContent = JSON.stringify({ ok: res.ok, status: res.status, data }, null, 2);
+            } catch (e) {
+                document.getElementById('result').textContent = JSON.stringify({ error: e.message }, null, 2);
+            }
+        }
+    </script>
+</body>
+</html>
