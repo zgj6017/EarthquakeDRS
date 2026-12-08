@@ -1,6 +1,6 @@
 /**
  * @Author: zgj
- * @Date: 2026/6/14 08:30
+ * @Date: 2026/12/1 08:30
  * @Description: Vue应用入口文件，初始化应用实例并配置全局依赖
  **/
 import { createApp } from 'vue'

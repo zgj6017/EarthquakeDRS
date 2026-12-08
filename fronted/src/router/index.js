@@ -1,6 +1,6 @@
 /**
  * @Author: zgj
- * @Date: 2026/6/14 09:30
+ * @Date: 2026/12/1 09:30
  * @Description: Vue路由配置文件，定义应用的路由规则和权限控制
  **/
 import { createRouter, createWebHistory } from 'vue-router'
